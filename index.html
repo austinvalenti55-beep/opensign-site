@@ -16,6 +16,21 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 .scope{padding:10px 16px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;border:1.5px solid #4A5060;background:transparent;color:#FFFFFF;font-family:inherit}
 .scope.on{border-color:#FFC24B;background:#FFC24B;color:#15181E}
 html{scroll-behavior:smooth}
+.chat-btn{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:8px;background:#1F3FD1;color:#fff;border:0;border-radius:999px;padding:14px 20px;font:600 15px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(21,24,30,.25);cursor:pointer}
+.chat-btn:hover{background:#142C9E}
+.chat{position:fixed;right:20px;bottom:84px;z-index:50;width:360px;max-width:calc(100vw - 40px);height:480px;max-height:calc(100vh - 120px);background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(21,24,30,.28);display:none;flex-direction:column;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.chat.open{display:flex}
+.chat-head{display:flex;align-items:center;gap:10px;background:#15181E;color:#fff;padding:14px 16px}
+.chat-head b{font-size:15px}.chat-head small{display:block;font-size:12px;color:#B9BFCC}
+.chat-close{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;width:36px;height:36px}
+.chat-log{flex:1;overflow-y:auto;padding:14px;background:#F6F5F1;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.5;white-space:pre-wrap}
+.msg.bot{background:#fff;border:1px solid #E2E0D8;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:#1F3FD1;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-in{display:flex;border-top:1px solid #E2E0D8}
+.chat-in input{flex:1;border:0;padding:14px;font:15px Inter,system-ui,sans-serif;outline:none;min-width:0}
+.chat-in button{border:0;background:none;color:#1F3FD1;font:700 15px Inter,system-ui,sans-serif;padding:0 16px;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -31,6 +46,7 @@ html{scroll-behavior:smooth}
 <a href="#what" style="color: #4A4F5A; text-decoration: none">What you get</a>
 <a href="#demo" style="color: #4A4F5A; text-decoration: none">Live demo</a>
 <a href="#pricing" style="color: #4A4F5A; text-decoration: none">Pricing</a>
+<a href="#faq" style="color: #4A4F5A; text-decoration: none">FAQ</a>
 <a href="#contact" style="background: #15181E; color: #FFFFFF; text-decoration: none; padding: 12px 18px; border-radius: 10px; font-weight: 600">Get a free demo</a>
 </nav>
 </div>
@@ -45,6 +61,7 @@ html{scroll-behavior:smooth}
 <a href="#contact" style="background: #1F3FD1; color: #FFFFFF; text-decoration: none; padding: 16px 24px; border-radius: 12px; font-weight: 600; font-size: 16px">See a free demo of your new site</a>
 <a href="#demo" style="color: #15181E; text-decoration: none; padding: 16px 24px; border-radius: 12px; font-weight: 600; font-size: 16px; border: 1.5px solid #15181E">Try the quote tool</a>
 </div>
+<ul style="list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 20px; font-size: 15px; color: #2C3039; max-width: 560px"><li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="9" fill="#E3F4EC"></circle><path d="M6 10.3 L8.8 13 L14 7.5" stroke="#1F7A52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Free demo, no obligation</span></li><li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="9" fill="#E3F4EC"></circle><path d="M6 10.3 L8.8 13 L14 7.5" stroke="#1F7A52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>No long-term contract, cancel anytime</span></li><li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="9" fill="#E3F4EC"></circle><path d="M6 10.3 L8.8 13 L14 7.5" stroke="#1F7A52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>You own your domain and content</span></li><li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="9" fill="#E3F4EC"></circle><path d="M6 10.3 L8.8 13 L14 7.5" stroke="#1F7A52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Live in about a week</span></li></ul>
 </div>
 <div style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 20px; padding: 22px; box-shadow: 0 24px 60px rgba(21,24,30,0.10)">
 <div style="display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid #EEECE6">
@@ -190,6 +207,11 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
+<section id="faq" style="max-width: 1180px; margin: 0 auto; padding: 0 24px 80px">
+<h2 style="margin: 0 0 24px; font-size: 40px; letter-spacing: -0.8px">Common questions</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; align-items: start"><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">I already have a website. Can you redo it?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">Yes. We rebuild it with your existing content, add the AI assistant and quote tool, and switch it over once you approve the new version.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Do I need to be tech-savvy?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">No. You tell us about your business, services and prices, and we handle the building, hosting and updates.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What does the AI assistant know?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">Your services, prices, hours, service area and the questions customers usually ask. When it isn’t sure, it points customers to you instead of guessing.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">How long does it take to go live?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">Usually about a week after we get your details. Your free demo comes first, before you pay anything.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Is there a contract?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">No long-term contract. Plans are month to month and you can cancel anytime.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What happens if I cancel?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">You keep your domain name and your content. They’re yours.</p></details></div>
+</section>
+
 <section id="contact" style="background: #15181E; color: #FFFFFF">
 <div style="max-width: 1180px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
 <div style="flex: 1 1 420px; min-width: 0">
@@ -217,6 +239,12 @@ html{scroll-behavior:smooth}
 </div>
 </footer>
 
+</div>
+<button class="chat-btn" id="chatBtn" type="button" aria-expanded="false" aria-controls="chat"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14v9H8l-4 3v-3H3z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path></svg>Ask us anything</button>
+<div class="chat" id="chat" role="dialog" aria-label="Chat with Open Sign Studio">
+<div class="chat-head"><span style="width:10px;height:10px;border-radius:50%;background:#2E9E6B"></span><div><b>Open Sign Studio</b><small>AI assistant, answers in seconds</small></div><button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button></div>
+<div class="chat-log" id="chatLog" aria-live="polite"></div>
+<form class="chat-in" id="chatForm"><label for="chatIn" style="position:absolute;left:-9999px">Your message</label><input id="chatIn" autocomplete="off" maxlength="500" placeholder="Ask about pricing, setup, anything…"><button type="submit">Send</button></form>
 </div>
 <script>
 // Paste your Formspree form URL here (e.g. https://formspree.io/f/abcdwxyz).
@@ -263,6 +291,48 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
     window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Free demo request') + '&body=' + body;
   }
 });
+
+// ---- AI chat assistant ----
+(() => {
+  const btn = document.getElementById('chatBtn'), box = document.getElementById('chat');
+  const log = document.getElementById('chatLog'), form = document.getElementById('chatForm'), input = document.getElementById('chatIn');
+  const history = [];
+  let busy = false;
+  function add(text, who) {
+    const d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = text;
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  }
+  function fallback(q) {
+    q = q.toLowerCase();
+    if (/price|cost|how much|\$|plan/.test(q)) return 'Starter is $500 setup + $79/month (website + AI assistant). Growth is $1,000 setup + $199/month and adds the instant quote tool, Google profile cleanup, review requests and follow-ups.';
+    if (/long|week|fast|when/.test(q)) return 'Most sites go live in about a week after we get your details. You get a free demo first, before paying anything.';
+    if (/contract|cancel/.test(q)) return 'No long-term contract. Plans are month to month, and you keep your domain and content if you cancel.';
+    if (/demo|start|interested|sign up/.test(q)) return 'Great! Fill out the free demo form at the bottom of this page and we\'ll build a preview of your new site.';
+    return 'Good question! For the quickest answer, request a free demo using the form at the bottom of this page, or email austinvalenti55@gmail.com.';
+  }
+  function open() {
+    box.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
+    if (!log.children.length) add('Hi! I can answer questions about our websites, the AI assistant, pricing and how it works. What would you like to know?', 'bot');
+    input.focus();
+  }
+  function close() { box.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  btn.addEventListener('click', () => box.classList.contains('open') ? close() : open());
+  document.getElementById('chatClose').addEventListener('click', close);
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const q = input.value.trim(); if (!q || busy) return;
+    input.value = ''; add(q, 'me'); history.push({ role: 'user', content: q });
+    busy = true; const typing = add('…', 'bot');
+    let reply;
+    try {
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-12) }) });
+      if (!r.ok) throw new Error();
+      reply = (await r.json()).reply;
+    } catch { reply = fallback(q); }
+    typing.textContent = reply; history.push({ role: 'assistant', content: reply });
+    log.scrollTop = log.scrollHeight; busy = false;
+  });
+})();
 </script>
 </body>
 </html>
