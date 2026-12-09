@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Set a new password | Open Sign Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#15181E"></rect><path d="M8 18 L14 9 L20 18" stroke="#FFC24B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Open Sign Studio</a><a href="/login.html">Log in</a></div></header>
+<main class="narrow">
+<h1 style="margin:0 0 6px;font-size:34px">Set a new password</h1>
+<form id="f" class="card" novalidate>
+<label for="pw">New password</label><input id="pw" type="password" autocomplete="new-password" minlength="8" required>
+<button class="btn full" style="margin-top:20px" id="go">Save password</button>
+<p id="m" class="msg" role="status"></p>
+</form>
+</main>
+<script type="module">
+import { sb, $, setMsg } from '/portal.js';
+$('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const password = $('pw').value;
+  if (password.length < 8) return setMsg($('m'), 'Your password needs at least 8 characters.', 'err');
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return setMsg($('m'), 'This reset link has expired. Request a new one from the login page.', 'err');
+  $('go').disabled = true;
+  const { error } = await sb.auth.updateUser({ password });
+  $('go').disabled = false;
+  if (error) return setMsg($('m'), error.message, 'err');
+  setMsg($('m'), 'Password saved. Taking you to your dashboard…', 'ok');
+  setTimeout(() => location.href = '/dashboard.html', 1200);
+});
+</script>
+</body>
+</html>

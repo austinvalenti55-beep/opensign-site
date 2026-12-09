@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Create your account | Open Sign Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#15181E"></rect><path d="M8 18 L14 9 L20 18" stroke="#FFC24B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Open Sign Studio</a><a href="/login.html">Log in</a></div></header>
+<main class="narrow">
+<h1 style="margin:0 0 6px;font-size:34px">Create your account</h1>
+<p class="muted" style="margin:0 0 20px">Your client dashboard for leads, chats, website changes and billing.</p>
+<form id="f" class="card" novalidate>
+<label for="name">Your name</label><input id="name" autocomplete="name" required maxlength="120">
+<label for="biz">Business name</label><input id="biz" autocomplete="organization" required maxlength="120">
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="new-password" minlength="8" required aria-describedby="pwhelp">
+<p id="pwhelp" class="muted" style="margin:6px 0 0;font-size:13px">At least 8 characters.</p>
+<button class="btn full" style="margin-top:20px" id="go">Create account</button>
+<p id="m" class="msg" role="status"></p>
+</form>
+<p class="muted" style="text-align:center;margin-top:18px">Already have an account? <a href="/login.html">Log in</a></p>
+</main>
+<script type="module">
+import { sb, $, setMsg } from '/portal.js';
+$('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const full_name = $('name').value.trim(), business_name = $('biz').value.trim(), email = $('email').value.trim(), password = $('pw').value;
+  if (!full_name || !business_name || !email) return setMsg($('m'), 'Please fill in every field.', 'err');
+  if (password.length < 8) return setMsg($('m'), 'Your password needs at least 8 characters.', 'err');
+  $('go').disabled = true; setMsg($('m'), 'Creating your account…');
+  const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name, business_name }, emailRedirectTo: location.origin + '/dashboard.html' } });
+  $('go').disabled = false;
+  if (error) return setMsg($('m'), error.message, 'err');
+  if (data.session) { location.href = '/dashboard.html'; return; }
+  $('f').reset();
+  setMsg($('m'), 'Almost done! Check your email and click the confirmation link to finish setting up your account.', 'ok');
+});
+</script>
+</body>
+</html>

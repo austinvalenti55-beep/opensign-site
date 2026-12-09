@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin | Open Sign Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#15181E"></rect><path d="M8 18 L14 9 L20 18" stroke="#FFC24B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Open Sign Studio</a><div style="display:flex;gap:10px;align-items:center"><a href="/dashboard.html">Dashboard</a><button class="btn ghost small" id="out">Log out</button></div></div></header>
+<main class="wrap">
+<h1 style="margin:0;font-size:36px">Admin</h1>
+<p id="loading" class="muted">Loading…</p>
+<section id="main" hidden>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-panel="pClients">Clients</button>
+<button class="tab" role="tab" aria-selected="false" data-panel="pAccounts">Accounts <span id="nPending" class="muted"></span></button>
+<button class="tab" role="tab" aria-selected="false" data-panel="pReq">Change requests <span id="nOpen" class="muted"></span></button>
+<button class="tab" role="tab" aria-selected="false" data-panel="pLeads">All leads</button>
+<button class="tab" role="tab" aria-selected="false" data-panel="pChats">All chats</button>
+</div>
+<div id="pClients"><div class="grid2">
+<form id="cf" class="card" novalidate><h2 style="margin:0 0 4px;font-size:20px">Add a client</h2>
+<label for="cn">Business name</label><input id="cn" required maxlength="120">
+<label for="cw">Website URL</label><input id="cw" type="url" placeholder="https://">
+<label for="cp">Plan</label><select id="cp"><option value="">None yet</option><option>Starter</option><option>Growth</option></select>
+<label for="cs">Stripe billing portal link (optional)</label><input id="cs" type="url" placeholder="https://billing.stripe.com/p/login/...">
+<button class="btn" style="margin-top:16px" id="cgo">Add client</button><p id="cm" class="msg" role="status"></p></form>
+<div><h2 style="margin:0 0 12px;font-size:20px">Clients</h2><div id="clist" class="list"></div></div>
+</div></div>
+<div id="pAccounts" hidden><div class="table-wrap"><table><thead><tr><th>Name</th><th>Business</th><th>Email</th><th>Signed up</th><th>Linked client</th></tr></thead><tbody id="atbody"></tbody></table></div><p id="am" class="msg" role="status"></p></div>
+<div id="pReq" class="list" hidden></div>
+<div id="pLeads" class="list" hidden></div>
+<div id="pChats" class="list" hidden></div>
+</section>
+<p id="err" class="msg err" role="alert"></p>
+</main>
+<script type="module">
+import { sb, $, h, fmtDate, setMsg, requireUser, setupTabs, renderLeads, renderChats, STATUS_LABEL } from '/portal.js';
+$('out').addEventListener('click', async () => { await sb.auth.signOut(); location.href = '/login.html'; });
+let clients = [], names = {};
+async function loadAll() {
+  const [c, p, r, l, s, m] = await Promise.all([
+    sb.from('clients').select('*').order('created_at', { ascending: false }),
+    sb.from('profiles').select('*').order('created_at', { ascending: false }),
+    sb.from('change_requests').select('*').order('created_at', { ascending: false }),
+    sb.from('leads').select('*').order('created_at', { ascending: false }).limit(500),
+    sb.from('chat_sessions').select('*').order('last_message_at', { ascending: false }).limit(200),
+    sb.from('chat_messages').select('*').order('created_at').limit(5000)
+  ]);
+  for (const x of [c, p, r, l, s, m]) if (x.error) throw x.error;
+  clients = c.data; names = Object.fromEntries(clients.map((x) => [x.id, x.name]));
+  $('clist').replaceChildren(...(clients.length ? clients.map((x) => h('div', { class: 'item' },
+    h('div', { class: 'item-head' }, h('h3', {}, x.name), h('span', { class: 'date' }, x.plan || 'No plan')),
+    x.website_url ? h('p', {}, h('a', { href: x.website_url, target: '_blank', rel: 'noopener' }, x.website_url)) : null,
+    h('p', { class: 'muted', style: 'font-size:13px' }, 'Site key: ', h('code', {}, x.site_key)))) : [h('div', { class: 'empty' }, 'No clients yet.')]));
+  const pending = p.data.filter((x) => !x.client_id && !x.is_admin).length;
+  $('nPending').textContent = pending ? '(' + pending + ' new)' : '';
+  $('atbody').replaceChildren(...p.data.map((u) => {
+    const sel = h('select', { 'aria-label': 'Linked client for ' + (u.email || ''), onchange: async (e) => {
+      const { error } = await sb.from('profiles').update({ client_id: e.target.value || null }).eq('id', u.id);
+      setMsg($('am'), error ? 'Could not save: ' + error.message : 'Saved. ' + (u.email || 'This account') + ' is now linked.', error ? 'err' : 'ok');
+      loadAll();
+    } }, h('option', { value: '' }, '— Not linked —'), clients.map((x) => h('option', { value: x.id, selected: x.id === u.client_id }, x.name)));
+    return h('tr', {}, h('td', {}, u.full_name || '—', u.is_admin ? ' (admin)' : ''), h('td', {}, u.business_name || '—'), h('td', {}, u.email || '—'), h('td', {}, fmtDate(u.created_at)), h('td', {}, sel));
+  }));
+  const open = r.data.filter((x) => x.status !== 'done').length;
+  $('nOpen').textContent = open ? '(' + open + ' open)' : '';
+  $('pReq').replaceChildren(...(r.data.length ? r.data.map((x) => h('div', { class: 'item' },
+    h('div', { class: 'item-head' }, h('h3', {}, x.title), h('span', { class: 'date' }, (names[x.client_id] || '') + ' · ' + fmtDate(x.created_at))),
+    x.details ? h('p', { class: 'muted' }, x.details) : null,
+    h('div', { style: 'margin-top:10px;max-width:220px' }, h('select', { 'aria-label': 'Status for ' + x.title, onchange: async (e) => {
+      const { error } = await sb.from('change_requests').update({ status: e.target.value, updated_at: new Date().toISOString() }).eq('id', x.id);
+      if (error) alert('Could not update: ' + error.message); else loadAll();
+    } }, Object.entries(STATUS_LABEL).map(([v, t]) => h('option', { value: v, selected: v === x.status }, t)))))) : [h('div', { class: 'empty' }, 'No change requests yet.')]));
+  renderLeads($('pLeads'), l.data, names);
+  renderChats($('pChats'), s.data, m.data, names);
+}
+try {
+  const me = await requireUser(); if (!me) throw null;
+  if (!me.profile.is_admin) { location.replace('/dashboard.html'); throw null; }
+  await loadAll();
+  $('cf').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = $('cn').value.trim(); if (!name) return setMsg($('cm'), 'Add a business name.', 'err');
+    $('cgo').disabled = true;
+    const { error } = await sb.from('clients').insert({ name, website_url: $('cw').value.trim() || null, plan: $('cp').value || null, stripe_portal_url: $('cs').value.trim() || null });
+    $('cgo').disabled = false;
+    if (error) return setMsg($('cm'), 'Could not add: ' + error.message, 'err');
+    $('cf').reset(); setMsg($('cm'), 'Client added. Link their account in the Accounts tab.', 'ok'); loadAll();
+  });
+  setupTabs();
+  $('loading').hidden = true; $('main').hidden = false;
+} catch (e) { if (e) { $('loading').hidden = true; setMsg($('err'), 'Could not load admin data: ' + (e.message || e), 'err'); console.error(e); } }
+</script>
+</body>
+</html>

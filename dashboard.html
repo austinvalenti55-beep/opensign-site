@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dashboard | Open Sign Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#15181E"></rect><path d="M8 18 L14 9 L20 18" stroke="#FFC24B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Open Sign Studio</a><div style="display:flex;gap:10px;align-items:center"><a id="adminLink" href="/admin.html" hidden>Admin</a><button class="btn ghost small" id="out">Log out</button></div></div></header>
+<main class="wrap">
+<p id="loading" class="muted">Loading your dashboard…</p>
+<section id="pending" hidden>
+<h1 style="margin:0 0 8px;font-size:36px">Welcome, <span id="pName"></span></h1>
+<div class="card" style="max-width:640px"><h2 style="margin:0 0 8px;font-size:22px">We're setting up your dashboard</h2>
+<p class="muted" style="margin:0">Your account is ready. Once your website is live, we'll connect it here and you'll see your leads, chat conversations and change requests. Questions? Email <a href="mailto:austinvalenti55@gmail.com">austinvalenti55@gmail.com</a>.</p></div>
+</section>
+<section id="main" hidden>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end">
+<div><p class="muted" style="margin:0">Client dashboard</p><h1 id="biz" style="margin:2px 0 0;font-size:36px"></h1>
+<p class="muted" style="margin:4px 0 0"><span id="plan"></span> <a id="site" target="_blank" rel="noopener"></a></p></div>
+<a id="billing" class="btn ghost" target="_blank" rel="noopener" hidden>Billing &amp; invoices</a>
+</div>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-panel="pLeads">Leads <span id="nLeads" class="muted"></span></button>
+<button class="tab" role="tab" aria-selected="false" data-panel="pChats">Chats <span id="nChats" class="muted"></span></button>
+<button class="tab" role="tab" aria-selected="false" data-panel="pReq">Website changes</button>
+<button class="tab" role="tab" aria-selected="false" data-panel="pBill">Billing</button>
+</div>
+<div id="pLeads" class="list"></div>
+<div id="pChats" class="list" hidden></div>
+<div id="pReq" hidden><div class="grid2">
+<form id="rf" class="card" novalidate><h2 style="margin:0 0 4px;font-size:20px">Request a change</h2><p class="muted" style="margin:0;font-size:14px">New photos, updated prices, different hours: tell us what to change.</p>
+<label for="rt">What should change?</label><input id="rt" required maxlength="140" placeholder="e.g. Update our exterior painting price">
+<label for="rd">Details</label><textarea id="rd" maxlength="3000"></textarea>
+<button class="btn" style="margin-top:16px" id="rgo">Send request</button><p id="rm" class="msg" role="status"></p></form>
+<div><h2 style="margin:0 0 12px;font-size:20px">Your requests</h2><div id="rlist" class="list"></div></div>
+</div></div>
+<div id="pBill" hidden><div class="card" style="max-width:640px"><h2 style="margin:0 0 8px;font-size:20px">Billing</h2>
+<p id="billText" class="muted" style="margin:0 0 16px"></p><a id="billBtn" class="btn" target="_blank" rel="noopener" hidden>Open billing portal</a></div></div>
+</section>
+<p id="err" class="msg err" role="alert"></p>
+</main>
+<script type="module">
+import { sb, $, h, fmtDate, setMsg, requireUser, setupTabs, renderLeads, renderChats, STATUS_LABEL } from '/portal.js';
+$('out').addEventListener('click', async () => { await sb.auth.signOut(); location.href = '/login.html'; });
+try {
+  const me = await requireUser(); if (!me) throw null;
+  const { user, profile } = me;
+  if (profile.is_admin) $('adminLink').hidden = false;
+  $('loading').hidden = true;
+  if (!profile.client_id) { $('pName').textContent = profile.full_name || user.email; $('pending').hidden = false; }
+  else {
+    const cid = profile.client_id;
+    const [{ data: client }, { data: leads }, { data: sessions }, { data: msgs }] = await Promise.all([
+      sb.from('clients').select('*').eq('id', cid).single(),
+      sb.from('leads').select('*').eq('client_id', cid).order('created_at', { ascending: false }).limit(200),
+      sb.from('chat_sessions').select('*').eq('client_id', cid).order('last_message_at', { ascending: false }).limit(100),
+      sb.from('chat_messages').select('*').eq('client_id', cid).order('created_at').limit(2000)
+    ]);
+    $('biz').textContent = client.name;
+    $('plan').textContent = client.plan ? client.plan + ' plan ·' : '';
+    if (client.website_url) { $('site').href = client.website_url; $('site').textContent = client.website_url.replace(/^https?:\/\//, ''); }
+    if (client.stripe_portal_url) { for (const id of ['billing', 'billBtn']) { $(id).href = client.stripe_portal_url; $(id).hidden = false; } $('billText').textContent = 'View invoices, update your card or manage your plan in our secure Stripe billing portal.'; }
+    else $('billText').textContent = 'Online billing is being set up. For now, invoices arrive by email. Questions? Email austinvalenti55@gmail.com.';
+    $('nLeads').textContent = '(' + (leads || []).length + ')';
+    $('nChats').textContent = '(' + (sessions || []).length + ')';
+    renderLeads($('pLeads'), leads || []);
+    renderChats($('pChats'), sessions || [], msgs || []);
+    async function loadReqs() {
+      const { data } = await sb.from('change_requests').select('*').eq('client_id', cid).order('created_at', { ascending: false });
+      $('rlist').replaceChildren(...((data || []).length ? data.map((r) => h('div', { class: 'item' },
+        h('div', { class: 'item-head' }, h('h3', {}, r.title), h('span', { class: 'pill ' + r.status }, STATUS_LABEL[r.status])),
+        r.details ? h('p', { class: 'muted' }, r.details) : null, h('p', { class: 'date' }, 'Sent ' + fmtDate(r.created_at)))) : [h('div', { class: 'empty' }, 'No requests yet.')]));
+    }
+    await loadReqs();
+    $('rf').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = $('rt').value.trim(); if (!title) return setMsg($('rm'), 'Tell us what should change.', 'err');
+      $('rgo').disabled = true;
+      const { error } = await sb.from('change_requests').insert({ client_id: cid, requested_by: user.id, title, details: $('rd').value.trim() || null });
+      $('rgo').disabled = false;
+      if (error) return setMsg($('rm'), 'Could not send: ' + error.message, 'err');
+      $('rf').reset(); setMsg($('rm'), 'Request sent! We\'ll update the status here as we work on it.', 'ok'); loadReqs();
+    });
+    setupTabs();
+    $('main').hidden = false;
+  }
+} catch (e) { if (e) { $('loading').hidden = true; setMsg($('err'), 'Something went wrong loading your dashboard. Please refresh the page.', 'err'); console.error(e); } }
+</script>
+</body>
+</html>

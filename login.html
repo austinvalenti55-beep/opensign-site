@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Log in | Open Sign Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#15181E"></rect><path d="M8 18 L14 9 L20 18" stroke="#FFC24B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Open Sign Studio</a><a href="/signup.html">Create an account</a></div></header>
+<main class="narrow">
+<h1 style="margin:0 0 6px;font-size:34px">Log in</h1>
+<p class="muted" style="margin:0 0 20px">Welcome back to your client dashboard.</p>
+<form id="f" class="card" novalidate>
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+<button class="btn full" style="margin-top:20px" id="go">Log in</button>
+<p id="m" class="msg" role="status"></p>
+<p style="margin:10px 0 0;font-size:14px"><button type="button" id="forgot" style="background:none;border:0;padding:0;color:#1F3FD1;font:inherit;cursor:pointer;text-decoration:underline">Forgot your password?</button></p>
+</form>
+<p class="muted" style="text-align:center;margin-top:18px">New here? <a href="/signup.html">Create an account</a></p>
+</main>
+<script type="module">
+import { sb, $, setMsg } from '/portal.js';
+const { data: { session } } = await sb.auth.getSession();
+if (session) location.replace('/dashboard.html');
+$('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('go').disabled = true; setMsg($('m'), 'Logging in…');
+  const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pw').value });
+  $('go').disabled = false;
+  if (error) return setMsg($('m'), error.message === 'Invalid login credentials' ? 'That email and password don\'t match. Try again or reset your password.' : error.message, 'err');
+  location.href = '/dashboard.html';
+});
+$('forgot').addEventListener('click', async () => {
+  const email = $('email').value.trim();
+  if (!email) return setMsg($('m'), 'Enter your email above first, then click "Forgot your password?"', 'err');
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/reset.html' });
+  setMsg($('m'), error ? error.message : 'If that email has an account, a reset link is on its way.', error ? 'err' : 'ok');
+});
+</script>
+</body>
+</html>
