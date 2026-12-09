@@ -195,7 +195,6 @@ html{scroll-behavior:smooth}
 <div style="flex: 1 1 420px; min-width: 0">
 <h2 style="margin: 0 0 14px; font-size: 40px; letter-spacing: -0.8px">Get a free demo of your new site</h2>
 <p style="margin: 0 0 18px; font-size: 18px; line-height: 1.6; color: #C9CED9">Send us your business name and current website. We'll build a preview with your services and send it over, free and with no obligation.</p>
-<p id="formMsg" style="margin: 0 0 12px; font-size: 16px; color: #FFC24B"></p>
 <p style="margin: 0; font-size: 16px; color: #C9CED9">Or email <a href="mailto:austinvalenti55@gmail.com" style="color: #FFC24B">austinvalenti55@gmail.com</a></p>
 </div>
 <form id="contactForm" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; background: #232733; border-radius: 18px; padding: 28px">
@@ -206,6 +205,7 @@ html{scroll-behavior:smooth}
 <label for="cmail" style="font-size: 14px; font-weight: 600">Email or phone</label>
 <input id="cmail" type="text" style="padding: 13px 14px; border-radius: 10px; border: 1px solid #3A3F4C; background: #15181E; color: #FFFFFF; font-size: 15px">
 <button type="submit" style="margin-top: 6px; background: #FFC24B; color: #15181E; border: 0; border-radius: 12px; padding: 15px; font-weight: 700; font-size: 16px; cursor: pointer">Request my free demo</button>
+<p id="formMsg" role="status" style="margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #FFC24B"></p>
 </form>
 </div>
 </section>
@@ -221,7 +221,7 @@ html{scroll-behavior:smooth}
 <script>
 // Paste your Formspree form URL here (e.g. https://formspree.io/f/abcdwxyz).
 // Until then, the form opens an email to you instead.
-const FORM_URL = '';
+const FORM_URL = 'https://formsubmit.co/ajax/austinvalenti55@gmail.com';
 const CONTACT_EMAIL = 'austinvalenti55@gmail.com';
 
 const rates = { interior: [2, 4], exterior: [1.75, 3.75], both: [3.75, 7.75] };
@@ -247,14 +247,17 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
   const biz = document.getElementById('cbiz').value.trim();
   const contact = document.getElementById('cmail').value.trim();
   const msg = document.getElementById('formMsg');
+  const btn = e.target.querySelector('button[type=submit]');
   if (!name || !contact) { msg.textContent = 'Please add your name and an email or phone number.'; return; }
   if (FORM_URL) {
+    btn.disabled = true; msg.textContent = 'Sending…';
     try {
       const res = await fetch(FORM_URL, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, business: biz, contact }) });
+        body: JSON.stringify({ _subject: 'New free demo request', _template: 'table', name, business: biz, contact }) });
       if (!res.ok) throw new Error();
       e.target.reset(); msg.textContent = 'Thanks! We\'ll send your free demo within 2 business days.';
     } catch { msg.textContent = 'Something went wrong. Please email ' + CONTACT_EMAIL + ' instead.'; }
+    btn.disabled = false;
   } else {
     const body = encodeURIComponent('Name: ' + name + '\nBusiness / website: ' + biz + '\nContact: ' + contact);
     window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Free demo request') + '&body=' + body;
