@@ -23,6 +23,21 @@ How to answer:
 - Never invent facts, discounts, guarantees, results or client names. If you don't know, say so and suggest the free demo form on this page or emailing austinvalenti55@gmail.com.
 - When someone sounds interested, invite them to request a free demo using the form at the bottom of the page.`;
 
+// Client portal: chats are saved so they show up in the dashboard.
+const SUPABASE_URL = 'https://gwmjyfgbygayqjhyoqwl.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_OZZivugbR55S23yOBJbshA_m5_wMA4g';
+
+async function logChat(siteKey, sessionId, role, content) {
+  if (SUPABASE_URL.startsWith('PASTE') || typeof siteKey !== 'string' || !/^[0-9a-f-]{36}$/i.test(sessionId || '')) return;
+  try {
+    await fetch(SUPABASE_URL + '/rest/v1/rpc/log_chat', {
+      method: 'POST',
+      headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_site_key: siteKey.slice(0, 100), p_session_id: sessionId, p_role: role, p_content: content })
+    });
+  } catch (e) { /* saving the transcript must never break the chat */ }
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
@@ -69,7 +84,10 @@ module.exports = async (req, res) => {
     }
     const data = await r.json();
     const text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('').trim();
-    res.status(200).json({ reply: text || "Sorry, I didn't catch that. Could you ask another way?" });
+    const reply = text || "Sorry, I didn't catch that. Could you ask another way?";
+    await logChat(body.siteKey, body.sessionId, 'user', messages[messages.length - 1].content);
+    await logChat(body.siteKey, body.sessionId, 'assistant', reply);
+    res.status(200).json({ reply });
   } catch (e) {
     res.status(502).json({ error: 'Assistant unavailable' });
   }
