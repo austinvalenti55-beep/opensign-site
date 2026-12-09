@@ -7,13 +7,13 @@ What Open Sign Studio offers:
 - Modern, mobile-friendly websites built for the business.
 - An AI chat assistant trained on the business's services, hours, prices and common questions, answering customers 24/7.
 - An instant quote tool that gives customers a price range using the business's own prices.
-- Leads sent to the owner's phone or email.
+- New leads emailed to the owner right away.
 
 Pricing:
 - Starter: $500 setup + $79/month. Website, AI chat assistant, contact form that sends leads, hosting and small updates.
 - Growth: $1,000 setup + $199/month. Everything in Starter plus the instant quote tool, Google Business Profile cleanup, automatic review requests after each job, and follow-ups to customers who never booked.
 
-How it works: 1) free demo of their new site before paying anything, 2) they share services, prices and common questions, 3) the site goes live on their domain with leads connected to their phone, 4) Open Sign Studio handles updates, hosting and assistant tuning monthly.
+How it works: 1) free demo of their new site before paying anything, 2) they share services, prices and common questions, 3) the site goes live on their domain with leads connected to their email, 4) Open Sign Studio handles updates, hosting and assistant tuning monthly.
 
 Policies: free demo with no obligation; no long-term contract, cancel anytime; the client owns their domain and content; sites usually go live in about a week after getting the details.
 
