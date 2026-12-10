@@ -16,6 +16,12 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 .scope{padding:10px 16px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;border:1.5px solid #4A5060;background:transparent;color:#FFFFFF;font-family:inherit}
 .scope.on{border-color:#FFC24B;background:#FFC24B;color:#15181E}
 html{scroll-behavior:smooth}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#15181E;color:#fff;padding:12px 16px;border-radius:10px;font-weight:600}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid #1F3FD1;outline-offset:2px}
+#contact :focus-visible,footer :focus-visible,#demo [style*="#15181E"] :focus-visible,.chat-head :focus-visible{outline-color:#FFC24B}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 .chat-btn{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:8px;background:#1F3FD1;color:#fff;border:0;border-radius:999px;padding:14px 20px;font:600 15px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(21,24,30,.25);cursor:pointer}
 .chat-btn:hover{background:#142C9E}
 .chat{position:fixed;right:20px;bottom:84px;z-index:50;width:360px;max-width:calc(100vw - 40px);height:480px;max-height:calc(100vh - 120px);background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(21,24,30,.28);display:none;flex-direction:column;overflow:hidden;font-family:Inter,system-ui,sans-serif}
@@ -28,12 +34,15 @@ html{scroll-behavior:smooth}
 .msg.bot{background:#fff;border:1px solid #E2E0D8;align-self:flex-start;border-bottom-left-radius:4px}
 .msg.me{background:#1F3FD1;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
 .chat-in{display:flex;border-top:1px solid #E2E0D8}
-.chat-in input{flex:1;border:0;padding:14px;font:15px Inter,system-ui,sans-serif;outline:none;min-width:0}
+.chat-in input{flex:1;border:0;padding:14px;font:15px Inter,system-ui,sans-serif;min-width:0}
+.chat-in input:focus-visible{outline:3px solid #1F3FD1;outline-offset:-3px}
+.chat-note{margin:0;padding:8px 14px;font-size:12px;line-height:1.45;color:#4A4F5A;background:#fff;border-bottom:1px solid #E2E0D8}
 .chat-in button{border:0;background:none;color:#1F3FD1;font:700 15px Inter,system-ui,sans-serif;padding:0 16px;cursor:pointer}
 
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <div style="font-family: Inter, system-ui, sans-serif; color: #15181E; background: #F6F5F1; min-height: 100vh">
 
 <header style="border-bottom: 1px solid #E2E0D8; background: #F6F5F1">
@@ -53,6 +62,7 @@ html{scroll-behavior:smooth}
 </div>
 </header>
 
+<main id="main">
 <section id="top" style="max-width: 1180px; margin: 0 auto; padding: 88px 24px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 520px; min-width: 0">
 <p style="margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #1F3FD1">Websites for painting contractors</p>
@@ -62,13 +72,13 @@ html{scroll-behavior:smooth}
 <a href="#contact" style="background: #1F3FD1; color: #FFFFFF; text-decoration: none; padding: 16px 24px; border-radius: 12px; font-weight: 600; font-size: 16px">See a free demo of your new site</a>
 <a href="#demo" style="color: #15181E; text-decoration: none; padding: 16px 24px; border-radius: 12px; font-weight: 600; font-size: 16px; border: 1.5px solid #15181E">Try the cost range tool</a>
 </div>
-<ul style="list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 20px; font-size: 15px; color: #2C3039; max-width: 560px"><li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="9" fill="#E3F4EC"></circle><path d="M6 10.3 L8.8 13 L14 7.5" stroke="#1F7A52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Free demo, no obligation</span></li><li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="9" fill="#E3F4EC"></circle><path d="M6 10.3 L8.8 13 L14 7.5" stroke="#1F7A52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>No long-term contract, cancel anytime</span></li><li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="9" fill="#E3F4EC"></circle><path d="M6 10.3 L8.8 13 L14 7.5" stroke="#1F7A52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>You own your domain and content</span></li><li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="9" fill="#E3F4EC"></circle><path d="M6 10.3 L8.8 13 L14 7.5" stroke="#1F7A52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Live in about a week</span></li></ul>
+<ul style="list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 20px; font-size: 15px; color: #2C3039; max-width: 560px"><li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="9" fill="#E3F4EC"></circle><path d="M6 10.3 L8.8 13 L14 7.5" stroke="#1F7A52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Free demo, no obligation</span></li><li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="9" fill="#E3F4EC"></circle><path d="M6 10.3 L8.8 13 L14 7.5" stroke="#1F7A52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>No long-term contract, cancel anytime</span></li><li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="9" fill="#E3F4EC"></circle><path d="M6 10.3 L8.8 13 L14 7.5" stroke="#1F7A52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>You own your domain and content</span></li><li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="10" cy="10" r="9" fill="#E3F4EC"></circle><path d="M6 10.3 L8.8 13 L14 7.5" stroke="#1F7A52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Usually live in about a week</span></li></ul>
 </div>
 <div style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 20px; padding: 22px; box-shadow: 0 24px 60px rgba(21,24,30,0.10)">
 <div style="display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid #EEECE6">
 <span style="width: 10px; height: 10px; border-radius: 50%; background: #2E9E6B"></span>
 <span style="font-weight: 600; font-size: 15px">Website assistant</span>
-<span style="margin-left: auto; font-size: 13px; color: #5D6270">Answers in seconds</span>
+<span style="margin-left: auto; font-size: 13px; color: #5D6270">Example conversation</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; font-size: 15px; line-height: 1.5">
 <p style="margin: 0; align-self: flex-end; background: #1F3FD1; color: #FFFFFF; padding: 10px 14px; border-radius: 14px 14px 4px 14px; max-width: 80%">How much to paint the outside of my 2-story house?</p>
@@ -82,7 +92,7 @@ html{scroll-behavior:smooth}
 <section id="what" style="background: #FFFFFF; border-top: 1px solid #E2E0D8; border-bottom: 1px solid #E2E0D8">
 <div style="max-width: 1180px; margin: 0 auto; padding: 80px 24px">
 <h2 style="margin: 0 0 12px; font-size: 40px; letter-spacing: -0.8px">Everything your website should be doing for you</h2>
-<p style="margin: 0 0 40px; font-size: 18px; color: #4A4F5A; max-width: 640px; line-height: 1.6">Most painting company websites just sit there. Yours will answer common questions, show a cost range and collect estimate requests around the clock.</p>
+<p style="margin: 0 0 40px; font-size: 18px; color: #4A4F5A; max-width: 640px; line-height: 1.6">A basic website just sits there. Yours will answer common questions, show a cost range and collect estimate requests around the clock.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px">
 
 <div style="border: 1px solid #E2E0D8; border-radius: 16px; padding: 24px; background: #FBFAF7">
@@ -114,7 +124,7 @@ html{scroll-behavior:smooth}
 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 6" stroke="#15181E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 </div>
 <h3 style="margin: 0 0 8px; font-size: 19px">Leads to your inbox</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">Every inquiry is emailed to you right away, so nothing slips through the cracks.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">Every inquiry is emailed to you as soon as it comes in.</p>
 </div>
 
 </div>
@@ -123,24 +133,25 @@ html{scroll-behavior:smooth}
 
 <section id="stats" style="max-width: 1180px; margin: 0 auto; padding: 80px 24px 0">
 <p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #1F3FD1">Why it matters</p>
-<h2 style="margin: 0 0 32px; font-size: 40px; letter-spacing: -0.8px">Small businesses using AI are growing faster</h2>
+<h2 style="margin: 0 0 32px; font-size: 40px; letter-spacing: -0.8px">What recent surveys found</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
 <div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 46px; font-weight: 700; letter-spacing: -1px; color: #15181E">68% <span style="font-size: 20px; font-weight: 600; color: #5D6270">vs 37%</span></p>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #2C3039">of small businesses that use AI frequently grew their revenue in 2025, compared with those that rarely or never use it.</p>
-<p style="margin: 0; font-size: 13px; color: #5D6270">Source: PYMNTS Intelligence, SMB Growth Monitor, Oct 2026</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #2C3039">of US small businesses that use AI frequently reported revenue growth in 2025, compared with 37% of those that rarely or never use it.</p>
+<p style="margin: 0; font-size: 13px; color: #5D6270">Source: <a href="https://www.pymnts.com/study_posts/ai-goes-to-work-how-smbs-grow-without-growing-payroll/" style="color: #4A4F5A">PYMNTS Intelligence, SMB Growth Monitor, Oct 2026</a></p>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 46px; font-weight: 700; letter-spacing: -1px; color: #15181E">43% <span style="font-size: 20px; font-weight: 600; color: #5D6270">vs 2%</span></p>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #2C3039">of US small businesses using AI said it increased their revenue, while only 2% said it went down.</p>
-<p style="margin: 0; font-size: 13px; color: #5D6270">Source: Intuit QuickBooks, 2026 AI Impact Report</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #2C3039">of US small and midsize businesses using AI said it increased their revenue, while 2% said it went down.</p>
+<p style="margin: 0; font-size: 13px; color: #5D6270">Source: <a href="https://www.intuit.com/blog/global-stories/ai-impact-report/" style="color: #4A4F5A">Intuit QuickBooks, 2026 AI Impact Report</a></p>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 46px; font-weight: 700; letter-spacing: -1px; color: #15181E">93%</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #2C3039">of small business owners say AI has had a positive impact on their business.</p>
-<p style="margin: 0; font-size: 13px; color: #5D6270">Source: Goldman Sachs 10,000 Small Businesses Voices, 2026</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #2C3039">of small business owners using AI, in a survey of Goldman Sachs 10,000 Small Businesses participants, said it had a positive impact on their business.</p>
+<p style="margin: 0; font-size: 13px; color: #5D6270">Source: <a href="https://www.goldmansachs.com/community-impact/10000-small-businesses-voices/insights/ai-presents-a-major-opportunity-for-small-businesses" style="color: #4A4F5A">Goldman Sachs 10,000 Small Businesses Voices, Feb 2026</a></p>
 </div>
 </div>
+<p style="margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: #4A4F5A">These surveys show that businesses using AI report better results. They don’t prove AI caused those results, and they aren’t a promise of what Porchcrest will do for you.</p>
 </section>
 
 <section id="demo" style="max-width: 1180px; margin: 0 auto; padding: 80px 24px">
@@ -152,26 +163,26 @@ html{scroll-behavior:smooth}
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5D6270">Sample prices for demonstration only.</p>
 </div>
 <div style="flex: 1 1 520px; min-width: 0; background: #15181E; color: #FFFFFF; border-radius: 20px; padding: 30px">
-<p style="margin: 0 0 10px; font-weight: 600; font-size: 15px">What needs painting?</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px">
-<button type="button" class="scope on" data-scope="interior">Interior</button><button type="button" class="scope" data-scope="exterior">Exterior</button><button type="button" class="scope" data-scope="both">Both</button>
+<p id="lblScope" style="margin: 0 0 10px; font-weight: 600; font-size: 15px">What needs painting?</p>
+<div role="group" aria-labelledby="lblScope" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px">
+<button type="button" class="scope on" aria-pressed="true" data-scope="interior">Interior</button><button type="button" class="scope" aria-pressed="false" data-scope="exterior">Exterior</button><button type="button" class="scope" aria-pressed="false" data-scope="both">Both</button>
 </div>
 <label for="size" style="display: block; font-weight: 600; font-size: 15px; margin-bottom: 10px">Home size: <span id="sizeLabel">1,800</span> sq ft</label>
 <input id="size" type="range" min="600" max="4000" step="100" value="1800" style="width: 100%; accent-color: #FFC24B; margin-bottom: 22px">
 <div id="storiesRow">
-<p style="margin: 0 0 10px; font-weight: 600; font-size: 15px">Stories</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px">
-<button type="button" class="scope story on" data-story="1">1 story</button><button type="button" class="scope story" data-story="2">2 stories</button><button type="button" class="scope story" data-story="3">3 stories</button>
+<p id="lblStories" style="margin: 0 0 10px; font-weight: 600; font-size: 15px">Stories</p>
+<div role="group" aria-labelledby="lblStories" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px">
+<button type="button" class="scope story on" aria-pressed="true" data-story="1">1 story</button><button type="button" class="scope story" aria-pressed="false" data-story="2">2 stories</button><button type="button" class="scope story" aria-pressed="false" data-story="3">3 stories</button>
 </div>
 </div>
-<p style="margin: 0 0 10px; font-weight: 600; font-size: 15px">Condition of the surfaces</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px">
-<button type="button" class="scope prep" data-prep="light">Good shape</button><button type="button" class="scope prep on" data-prep="average">Some touch-ups</button><button type="button" class="scope prep" data-prep="heavy">Peeling or damaged</button>
+<p id="lblPrep" style="margin: 0 0 10px; font-weight: 600; font-size: 15px">Condition of the surfaces</p>
+<div role="group" aria-labelledby="lblPrep" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px">
+<button type="button" class="scope prep" aria-pressed="false" data-prep="light">Good shape</button><button type="button" class="scope prep on" aria-pressed="true" data-prep="average">Some touch-ups</button><button type="button" class="scope prep" aria-pressed="false" data-prep="heavy">Peeling or damaged</button>
 </div>
 <label style="display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; margin-bottom: 26px; cursor: pointer"><input id="trim" type="checkbox" style="width: 20px; height: 20px; accent-color: #FFC24B"> Include trim and doors</label>
 <div style="background: #232733; border-radius: 14px; padding: 22px">
 <p style="margin: 0 0 6px; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: #B9BFCC">Estimated cost range</p>
-<p style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 700; letter-spacing: -1px; color: #FFC24B"><span id="range"></span></p>
+<p style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 700; letter-spacing: -1px; color: #FFC24B"><span id="range" aria-live="polite"></span></p>
 <p style="margin: 0; font-size: 14px; color: #B9BFCC">A starting range, not a quote. Final price set after a free on-site visit.</p>
 </div>
 </div>
@@ -184,7 +195,7 @@ html{scroll-behavior:smooth}
 <p style="margin: 0 0 40px; font-size: 18px; color: #4A4F5A; line-height: 1.6">One plan with everything you need, plus optional add-ons. No tiers to compare.</p>
 <div style="margin: 0 0 28px; padding: 22px 24px; border-radius: 16px; background: #FFF6E0; border: 1px solid #F2D28B; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between">
 <div style="flex: 1 1 420px; min-width: 0"><p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #7A4B00">Founding contractor offer</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2C3039"><b>Our first 3 painting companies get the plan with all three add-ons for $500 setup + $149/month</b>, plus priority support for the first 90 days. In return, we ask for honest feedback, permission to show your site in our portfolio, and a testimonial only if you're happy with the results.</p></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2C3039"><b>Our first 3 painting companies get the plan with all three add-ons for $500 setup + $149/month</b>, plus priority support for the first 90 days. In return, we ask for honest feedback and permission to show your site in our portfolio. Testimonials are always optional and never affect your price.</p></div>
 <a href="#contact" style="background: #15181E; color: #FFFFFF; text-decoration: none; padding: 13px 18px; border-radius: 11px; font-weight: 700; font-size: 15px; white-space: nowrap">Claim a founding spot</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start">
@@ -226,7 +237,7 @@ html{scroll-behavior:smooth}
 
 <section id="faq" style="max-width: 1180px; margin: 0 auto; padding: 0 24px 80px">
 <h2 style="margin: 0 0 24px; font-size: 40px; letter-spacing: -0.8px">Common questions</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; align-items: start"><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">I already have a website. Can you redo it?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">Yes. We rebuild it with your existing content, add the AI assistant and cost range tool, and switch it over once you approve the new version.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Do I need to be tech-savvy?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">No. You tell us about your business, services and prices, and we handle the building, hosting and updates.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What does the AI assistant know?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">Only what you approve: your services, service area, hours and pricing rules. It asks what needs painting, the ZIP code, home size and timing, collects the customer’s name and contact info, and sends it all to you. It never makes up prices, availability or guarantees, and it tells visitors they’re chatting with an AI assistant.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">How long does it take to go live?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">Usually about a week after we get your details. Your free demo comes first, before you pay anything.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Will this get me more customers?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">It helps you turn more of the people who already find you into estimate requests. A website alone doesn’t bring in new visitors: your Google profile, reviews and referrals do most of that, which is why we offer a Google profile audit and review requests as add-ons. We don’t promise a number of leads or Google rankings.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What’s included in monthly updates?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">Up to 2 small changes a month, like new photos, prices, hours or text. Bigger work, like new pages or a redesign, is quoted up front before we start. Details are in our <a href="/terms.html">service terms</a>.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Is there a contract?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">No long-term contract. Plans are month to month and you can cancel anytime.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What happens if I cancel?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">You keep your domain name, your content and your leads. We send you a copy of your site files and help you point your domain wherever you like.</p></details></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; align-items: start"><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">I already have a website. Can you redo it?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">Yes. We rebuild it with your existing content, add the AI assistant and cost range tool, and switch it over once you approve the new version.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Do I need to be tech-savvy?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">No. You tell us about your business, services and prices, and we handle the building, hosting and updates.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What does the AI assistant know?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">Only what you approve: your services, service area, hours and pricing rules. It asks what needs painting, the ZIP code, home size and timing, collects the customer’s name and contact info, and sends it all to you. It’s instructed to stick to that info and hand anything else to you instead of guessing, and it tells visitors they’re chatting with an AI assistant. Like any AI it can still make mistakes, so we test it with you before launch, and you can read every conversation in your dashboard.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">How long does it take to go live?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">Usually about a week after we get your details. Your free demo comes first, before you pay anything.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Will this get me more customers?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">It helps you turn more of the people who already find you into estimate requests. A website alone doesn’t bring in new visitors: your Google profile, reviews and referrals do most of that, which is why we offer a Google profile audit and review requests as add-ons. We don’t promise a number of leads or Google rankings.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What’s included in monthly updates?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">Up to 2 small changes a month, like new photos, prices, hours or text. Bigger work, like new pages or a redesign, is quoted up front before we start. Details are in our <a href="/terms.html">service terms</a>.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Is there a contract?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">No long-term contract. Plans are month to month and you can cancel anytime.</p></details><details style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What happens if I cancel?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #4A4F5A">You keep your domain name, your content and your leads. We send you a copy of your site files and help you point your domain wherever you like.</p></details></div>
 </section>
 
 <section id="contact" style="background: #15181E; color: #FFFFFF">
@@ -234,15 +245,16 @@ html{scroll-behavior:smooth}
 <div style="flex: 1 1 420px; min-width: 0">
 <h2 style="margin: 0 0 14px; font-size: 40px; letter-spacing: -0.8px">Get a free demo of your new site</h2>
 <p style="margin: 0 0 18px; font-size: 18px; line-height: 1.6; color: #C9CED9">Send us your business name and current website. We'll build a preview with your services and send it over, free and with no obligation.</p>
-<p style="margin: 0; font-size: 16px; color: #C9CED9">Or email <a href="mailto:austinvalenti55@gmail.com" style="color: #FFC24B">austinvalenti55@gmail.com</a></p>
+<p style="margin: 0 0 10px; font-size: 16px; color: #C9CED9">Or email <a href="mailto:austinvalenti55@gmail.com" style="color: #FFC24B">austinvalenti55@gmail.com</a></p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #C9CED9">Porchcrest is a small, independent web studio based in San Clemente, California.</p>
 </div>
-<form id="contactForm" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; background: #232733; border-radius: 18px; padding: 28px">
+<form id="contactForm" novalidate style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; background: #232733; border-radius: 18px; padding: 28px">
 <label for="cname" style="font-size: 14px; font-weight: 600">Your name</label>
-<input id="cname" type="text" style="padding: 13px 14px; border-radius: 10px; border: 1px solid #3A3F4C; background: #15181E; color: #FFFFFF; font-size: 15px">
+<input id="cname" type="text" autocomplete="name" required maxlength="120" style="padding: 13px 14px; border-radius: 10px; border: 1px solid #3A3F4C; background: #15181E; color: #FFFFFF; font-size: 15px">
 <label for="cbiz" style="font-size: 14px; font-weight: 600">Business name and website</label>
-<input id="cbiz" type="text" style="padding: 13px 14px; border-radius: 10px; border: 1px solid #3A3F4C; background: #15181E; color: #FFFFFF; font-size: 15px">
+<input id="cbiz" type="text" autocomplete="organization" maxlength="200" style="padding: 13px 14px; border-radius: 10px; border: 1px solid #3A3F4C; background: #15181E; color: #FFFFFF; font-size: 15px">
 <label for="cmail" style="font-size: 14px; font-weight: 600">Email or phone</label>
-<input id="cmail" type="text" style="padding: 13px 14px; border-radius: 10px; border: 1px solid #3A3F4C; background: #15181E; color: #FFFFFF; font-size: 15px">
+<input id="cmail" type="text" autocomplete="email" required maxlength="160" style="padding: 13px 14px; border-radius: 10px; border: 1px solid #3A3F4C; background: #15181E; color: #FFFFFF; font-size: 15px">
 <button type="submit" style="margin-top: 6px; background: #FFC24B; color: #15181E; border: 0; border-radius: 12px; padding: 15px; font-weight: 700; font-size: 16px; cursor: pointer">Request my free demo</button>
 <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #9AA1AF">We only use your details to send your demo and follow up. See our <a href="/privacy.html" style="color: #FFC24B">privacy policy</a>.</p>
 <p id="formMsg" role="status" style="margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: #FFC24B"></p>
@@ -250,23 +262,24 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
+</main>
 <footer style="background: #15181E; border-top: 1px solid #2A2E39; color: #9AA1AF; font-size: 14px">
 <div style="max-width: 1180px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
-<span>Porchcrest. Your business, open online 24/7.</span>
-<span style="display: flex; flex-wrap: wrap; gap: 18px"><a href="/terms.html" style="color: #9AA1AF">Service terms</a><a href="/privacy.html" style="color: #9AA1AF">Privacy policy</a><a href="mailto:austinvalenti55@gmail.com" style="color: #9AA1AF">austinvalenti55@gmail.com</a></span>
+<span>© 2026 Porchcrest · San Clemente, California</span>
+<span style="display: flex; flex-wrap: wrap; gap: 18px"><a href="/terms.html" style="color: #C9CED9">Service terms</a><a href="/privacy.html" style="color: #C9CED9">Privacy policy</a><a href="/cookies.html" style="color: #C9CED9">Cookie policy</a><a href="mailto:austinvalenti55@gmail.com" style="color: #C9CED9">austinvalenti55@gmail.com</a></span>
 </div>
 </footer>
 
 </div>
-<button class="chat-btn" id="chatBtn" type="button" aria-expanded="false" aria-controls="chat"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14v9H8l-4 3v-3H3z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path></svg>Ask us anything</button>
+<button class="chat-btn" id="chatBtn" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ask us anything (AI chat assistant)"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14v9H8l-4 3v-3H3z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path></svg>Ask us anything</button>
 <div class="chat" id="chat" role="dialog" aria-label="Chat with Porchcrest">
-<div class="chat-head"><span style="width:10px;height:10px;border-radius:50%;background:#2E9E6B"></span><div><b>Porchcrest</b><small>AI assistant, answers in seconds</small></div><button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button></div>
+<div class="chat-head"><span style="width:10px;height:10px;border-radius:50%;background:#2E9E6B"></span><div><b>Porchcrest</b><small>AI assistant</small></div><button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button></div>
+<p class="chat-note">You’re chatting with an AI. Chats are saved and sent to our AI provider so it can reply. Please don’t share sensitive info. <a href="/privacy.html">Privacy policy</a></p>
 <div class="chat-log" id="chatLog" aria-live="polite"></div>
-<form class="chat-in" id="chatForm"><label for="chatIn" style="position:absolute;left:-9999px">Your message</label><input id="chatIn" autocomplete="off" maxlength="500" placeholder="Ask about pricing, setup, anything…"><button type="submit">Send</button></form>
+<form class="chat-in" id="chatForm"><label for="chatIn" style="position:absolute;left:-9999px">Your message</label><input id="chatIn" autocomplete="off" maxlength="500" placeholder="Ask about pricing, setup, anything…"><button type="submit">Send message</button></form>
 </div>
 <script>
-// Paste your Formspree form URL here (e.g. https://formspree.io/f/abcdwxyz).
-// Until then, the form opens an email to you instead.
+// Demo requests are emailed through FormSubmit (see the privacy policy).
 const FORM_URL = 'https://formsubmit.co/ajax/austinvalenti55@gmail.com';
 const CONTACT_EMAIL = 'austinvalenti55@gmail.com';
 // Client portal: saves leads and chats so they show up in the dashboard.
@@ -290,6 +303,7 @@ const fmt = n => '$' + (Math.round(n / 50) * 50).toLocaleString();
 function calc() {
   const sq = Number(size.value);
   document.getElementById('sizeLabel').textContent = sq.toLocaleString();
+  size.setAttribute('aria-valuetext', sq.toLocaleString() + ' square feet');
   document.getElementById('storiesRow').style.display = scope === 'interior' ? 'none' : '';
   let m = prepMult[prep] * (trim.checked ? 1.12 : 1);
   if (scope !== 'interior') m *= storyMult[stories];
@@ -299,8 +313,8 @@ function calc() {
 }
 function pick(sel, attr, set) {
   document.querySelectorAll(sel).forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll(sel).forEach(x => x.classList.remove('on'));
-    b.classList.add('on'); set(b.dataset[attr]); calc();
+    document.querySelectorAll(sel).forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+    b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); set(b.dataset[attr]); calc();
   }));
 }
 pick('.scope[data-scope]', 'scope', v => scope = v);
@@ -317,7 +331,7 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
   const contact = document.getElementById('cmail').value.trim();
   const msg = document.getElementById('formMsg');
   const btn = e.target.querySelector('button[type=submit]');
-  if (!name || !contact) { msg.textContent = 'Please add your name and an email or phone number.'; return; }
+  if (!name || !contact) { msg.textContent = 'Please add your name and an email or phone number.'; (name ? document.getElementById('cmail') : document.getElementById('cname')).focus(); return; }
   saveLead(name, contact, biz ? 'Business / website: ' + biz : '');
   if (FORM_URL) {
     btn.disabled = true; msg.textContent = 'Sending…';
@@ -360,6 +374,7 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
   }
   function close() { box.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
   btn.addEventListener('click', () => box.classList.contains('open') ? close() : open());
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   document.getElementById('chatClose').addEventListener('click', close);
   form.addEventListener('submit', async e => {
     e.preventDefault();
