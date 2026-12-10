@@ -1,4 +1,4 @@
-// Shared setup for the Open Sign Studio client portal.
+// Shared setup for the Porchcrest client portal.
 // The URL and anon key are public by design: Supabase's row-level security
 // rules decide what each signed-in user can read or change.
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
