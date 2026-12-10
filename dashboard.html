@@ -62,7 +62,7 @@ try {
       sb.from('chat_messages').select('*').eq('client_id', cid).order('created_at').limit(2000)
     ]);
     $('biz').textContent = client.name;
-    $('plan').textContent = client.plan ? client.plan + ' plan ·' : '';
+    $('plan').textContent = client.plan ? ({ Starter: 'Porchcrest plan', Growth: 'Porchcrest plan + add-ons' }[client.plan] || client.plan) + ' ·' : '';
     if (client.website_url) { $('site').href = client.website_url; $('site').textContent = client.website_url.replace(/^https?:\/\//, ''); }
     if (client.stripe_portal_url) { for (const id of ['billing', 'billBtn']) { $(id).href = client.stripe_portal_url; $(id).hidden = false; } $('billText').textContent = 'View invoices, update your card or manage your plan in our secure Stripe billing portal.'; }
     else $('billText').textContent = 'Online billing is being set up. For now, invoices arrive by email. Questions? Email austinvalenti55@gmail.com.';

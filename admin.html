@@ -26,7 +26,7 @@
 <form id="cf" class="card" novalidate><h2 style="margin:0 0 4px;font-size:20px">Add a client</h2>
 <label for="cn">Business name</label><input id="cn" required maxlength="120">
 <label for="cw">Website URL</label><input id="cw" type="url" placeholder="https://">
-<label for="cp">Plan</label><select id="cp"><option value="">None yet</option><option>Starter</option><option>Growth</option></select>
+<label for="cp">Plan</label><select id="cp"><option value="">None yet</option><option value="Starter">Plan only</option><option value="Growth">Plan + add-ons</option></select>
 <label for="cs">Stripe billing portal link (optional)</label><input id="cs" type="url" placeholder="https://billing.stripe.com/p/login/...">
 <button class="btn" style="margin-top:16px" id="cgo">Add client</button><p id="cm" class="msg" role="status"></p></form>
 <div><h2 style="margin:0 0 12px;font-size:20px">Clients</h2><div id="clist" class="list"></div></div>
@@ -54,7 +54,7 @@ async function loadAll() {
   for (const x of [c, p, r, l, s, m]) if (x.error) throw x.error;
   clients = c.data; names = Object.fromEntries(clients.map((x) => [x.id, x.name]));
   $('clist').replaceChildren(...(clients.length ? clients.map((x) => h('div', { class: 'item' },
-    h('div', { class: 'item-head' }, h('h3', {}, x.name), h('span', { class: 'date' }, x.plan || 'No plan')),
+    h('div', { class: 'item-head' }, h('h3', {}, x.name), h('span', { class: 'date' }, ({ Starter: 'Plan only', Growth: 'Plan + add-ons' }[x.plan]) || x.plan || 'No plan')),
     x.website_url ? h('p', {}, h('a', { href: x.website_url, target: '_blank', rel: 'noopener' }, x.website_url)) : null,
     h('p', { class: 'muted', style: 'font-size:13px' }, 'Site key: ', h('code', {}, x.site_key)))) : [h('div', { class: 'empty' }, 'No clients yet.')]));
   const pending = p.data.filter((x) => !x.client_id && !x.is_admin).length;
